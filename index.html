@@ -1,4 +1,4 @@
-<!DOCTYPE html> #holasa
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -16,6 +16,7 @@
       font-family: 'DM Sans', sans-serif;
       background: #E8E2D8;
       min-height: 100vh;
+      color: #2A1010;
     }
 
     /* ── DESKTOP: two-column layout ── */
@@ -43,6 +44,7 @@
     .panel-right {
       flex: 1;
       background: #F5F0E8;
+      height: 100vh;
       overflow-y: auto;
       padding: 60px 52px;
       display: flex;
@@ -85,7 +87,6 @@
 
     .logo-frame img { width: 100%; height: 100%; object-fit: contain; }
 
-    .logo-info {}
     .logo-inst {
       font-size: 12px;
       font-weight: 500;
@@ -122,25 +123,6 @@
       margin-bottom: 40px;
     }
 
-    .hero-names {
-      display: flex;
-      gap: 0;
-    }
-
-    .hero-name-block { flex: 1; padding-right: 20px; }
-    .hero-name-block + .hero-name-block {
-      padding-right: 0;
-      padding-left: 20px;
-      border-left: 1px solid #FFFFFF18;
-    }
-
-    .hero-name-val {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: #F5F0E8;
-    }
-
     /* ── SECTIONS ── */
     .section {
       padding: 36px 0;
@@ -173,14 +155,15 @@
     /* ── CONTACT CARDS ── */
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      /* Controla que baje a una columna si el espacio mide menos de 220px */
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
 
     .contact-card {
       background: #EDE8DF;
       border-radius: 14px;
-      padding: 18px 16px;
+      padding: 20px 18px;
     }
 
     .contact-name {
@@ -193,47 +176,47 @@
 
     .contact-line {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
-      padding: 8px 0;
+      padding: 10px 0;
       border-top: 0.5px solid #D4CCC0;
-      transition: opacity 0.15s;
+      transition: opacity 0.15s ease;
     }
 
     .contact-line:hover { opacity: 0.6; }
 
     .contact-icon {
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
-      margin-top: 1px;
     }
 
     .contact-icon-ig { stroke: #C4982B; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .contact-icon-wa { fill: #C4982B; }
 
     .contact-text {
-      font-size: 12px;
+      font-size: 13px;
       color: #6A5A50;
       font-weight: 400;
       line-height: 1.4;
+      white-space: nowrap; /* Evita que el teléfono se parta en dos líneas */
     }
 
     /* ── CTA BLOCK ── */
     .cta-block {
       background: #7A1228;
       border-radius: 16px;
-      padding: 22px 26px;
+      padding: 24px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       text-decoration: none;
-      transition: opacity 0.15s;
+      transition: background-color 0.2s ease;
     }
 
-    .cta-block:hover { opacity: 0.88; }
+    .cta-block:hover { background-color: #630e1f; }
 
     .cta-label {
       font-size: 9px;
@@ -261,7 +244,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.15s;
+      transition: transform 0.2s ease;
     }
 
     .cta-block:hover .cta-arrow { transform: translate(3px, -3px); }
@@ -279,17 +262,17 @@
     /* ── RESOURCES GRID ── */
     .resources-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
     }
 
     .res-card {
       background: #EDE8DF;
       border-radius: 14px;
-      padding: 18px 16px 14px;
+      padding: 20px 18px;
       text-decoration: none;
       display: block;
-      transition: background 0.15s;
+      transition: background 0.15s ease;
     }
 
     .res-card:hover { background: #E4DDD4; }
@@ -300,11 +283,11 @@
       font-weight: 900;
       color: #D4C8BC;
       line-height: 1;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .res-title {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
       color: #2A1010;
       line-height: 1.3;
@@ -312,14 +295,15 @@
     }
 
     .res-sub {
-      font-size: 10px;
+      font-size: 11px;
       color: #A09080;
       font-weight: 300;
     }
 
     /* ── FOOTER ── */
     .footer {
-      padding-top: 36px;
+      padding-top: 40px;
+      margin-top: auto; /* Empuja el footer siempre al fondo */
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -341,7 +325,7 @@
     }
 
     /* ── MOBILE: single column ── */
-    @media (max-width: 700px) {
+    @media (max-width: 768px) {
       .layout {
         flex-direction: column;
         min-height: unset;
@@ -352,27 +336,27 @@
         min-width: unset;
         position: static;
         height: auto;
-        padding: 40px 24px 36px;
+        padding: 48px 24px 40px;
       }
 
       .panel-right {
-        padding: 0 24px 48px;
+        width: 100%;
+        height: auto;
+        overflow-y: visible;
+        padding: 40px 24px 48px;
       }
 
-      .section { padding: 28px 0; }
+      .section { padding: 32px 0; }
 
       .hero-headline { font-size: 48px; }
 
       .logo-frame { width: 108px; height: 66px; }
-
-      .contact-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     }
   </style>
 </head>
 <body>
   <div class="layout">
 
-    <!-- LEFT PANEL — HERO -->
     <aside class="panel-left">
       <p class="hero-eyebrow">Orientación universitaria · 2026</p>
 
@@ -390,29 +374,27 @@
       <p class="hero-sub">Todo lo que nos hubiese gustado saber antes de empezar la carrera.</p>
     </aside>
 
-    <!-- RIGHT PANEL — CONTENT -->
     <main class="panel-right">
 
-      <!-- 01 CONTÁCTANOS -->
-      <div class="section">
+      <section class="section">
         <div class="section-header">
-          <span class="section-label">Contáctanos</span>
+          <h2 class="section-label">Contáctanos</h2>
           <span class="section-num">01</span>
         </div>
 
         <div class="contact-grid">
           <div class="contact-card">
             <p class="contact-name">Iker</p>
-            <a href="https://instagram.com/iker.rgzz" target="_blank" class="contact-line">
-              <svg class="contact-icon" viewBox="0 0 14 14">
+            <a href="https://instagram.com/iker.rgzz" target="_blank" rel="noopener" class="contact-line" aria-label="Instagram de Iker">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
                 <rect x="1" y="1" width="12" height="12" rx="3" class="contact-icon-ig"/>
                 <circle cx="7" cy="7" r="2.8" class="contact-icon-ig"/>
                 <circle cx="10.2" cy="3.8" r="0.6" fill="#C4982B"/>
               </svg>
               <span class="contact-text">@iker.rgzz</span>
             </a>
-            <a href="https://wa.me/34682858453" target="_blank" class="contact-line">
-              <svg class="contact-icon" viewBox="0 0 14 14">
+            <a href="https://wa.me/34682858453" target="_blank" rel="noopener" class="contact-line" aria-label="WhatsApp de Iker">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
                 <path class="contact-icon-wa" d="M7 0.5C3.41 0.5 0.5 3.41 0.5 7c0 1.18.31 2.29.85 3.25L0.5 13.5l3.35-.84A6.48 6.48 0 0 0 7 13.5c3.59 0 6.5-2.91 6.5-6.5S10.59.5 7 .5zm3.2 9.1c-.14.38-.8.73-1.1.77-.28.04-.63.05-.97-.06a8.9 8.9 0 0 1-.88-.33C5.7 9.4 4.7 8.2 4.6 8.06c-.1-.14-.8-1.06-.8-2.02 0-.96.5-1.43.68-1.63.18-.2.38-.25.51-.25h.36c.12 0 .28-.05.44.33.16.38.55 1.34.6 1.44.05.1.08.21.02.34-.07.13-.1.21-.2.33-.1.12-.2.26-.29.35-.1.1-.2.2-.09.4.12.2.52.85 1.12 1.38.77.68 1.42.9 1.62.99.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.14.54 1.34.63.2.1.33.14.38.22.05.08.05.46-.09.84z"/>
               </svg>
               <span class="contact-text">+34 682 85 84 53</span>
@@ -421,78 +403,45 @@
 
           <div class="contact-card">
             <p class="contact-name">Carmen</p>
-            <a href="https://instagram.com/carmenncarro" target="_blank" class="contact-line">
-              <svg class="contact-icon" viewBox="0 0 14 14">
+            <a href="https://instagram.com/carmenncarro" target="_blank" rel="noopener" class="contact-line" aria-label="Instagram de Carmen">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
                 <rect x="1" y="1" width="12" height="12" rx="3" class="contact-icon-ig"/>
                 <circle cx="7" cy="7" r="2.8" class="contact-icon-ig"/>
                 <circle cx="10.2" cy="3.8" r="0.6" fill="#C4982B"/>
               </svg>
               <span class="contact-text">@carmenncarro</span>
             </a>
-            <a href="https://wa.me/34659571333" target="_blank" class="contact-line">
-              <svg class="contact-icon" viewBox="0 0 14 14">
+            <a href="https://wa.me/34659571333" target="_blank" rel="noopener" class="contact-line" aria-label="WhatsApp de Carmen">
+              <svg class="contact-icon" viewBox="0 0 14 14" aria-hidden="true">
                 <path class="contact-icon-wa" d="M7 0.5C3.41 0.5 0.5 3.41 0.5 7c0 1.18.31 2.29.85 3.25L0.5 13.5l3.35-.84A6.48 6.48 0 0 0 7 13.5c3.59 0 6.5-2.91 6.5-6.5S10.59.5 7 .5zm3.2 9.1c-.14.38-.8.73-1.1.77-.28.04-.63.05-.97-.06a8.9 8.9 0 0 1-.88-.33C5.7 9.4 4.7 8.2 4.6 8.06c-.1-.14-.8-1.06-.8-2.02 0-.96.5-1.43.68-1.63.18-.2.38-.25.51-.25h.36c.12 0 .28-.05.44.33.16.38.55 1.34.6 1.44.05.1.08.21.02.34-.07.13-.1.21-.2.33-.1.12-.2.26-.29.35-.1.1-.2.2-.09.4.12.2.52.85 1.12 1.38.77.68 1.42.9 1.62.99.2.1.31.08.43-.05.12-.13.5-.58.63-.78.13-.2.26-.17.44-.1.18.07 1.14.54 1.34.63.2.1.33.14.38.22.05.08.05.46-.09.84z"/>
               </svg>
               <span class="contact-text">+34 659 57 13 33</span>
             </a>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- 02 FORMULARIO -->
-      <div class="section">
+      <section class="section">
         <div class="section-header">
-          <span class="section-label">¿Tienes dudas?</span>
+          <h2 class="section-label">¿Tienes dudas?</h2>
           <span class="section-num">02</span>
         </div>
 
-        <a href="https://forms.google.com" target="_blank" class="cta-block">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeS7RU7PtP91xLFJ6T7q1-a5UECJ7zj5f-u-xXB1CtjYfwyhA/viewform?usp=publish-editor" target="_blank" rel="noopener" class="cta-block">
           <div>
             <p class="cta-label">Deja tu nombre y contacto</p>
-            <p class="cta-title">Mándanos<br>tu pregunta</p>
+            <h3 class="cta-title">Mándanos<br>tu pregunta</h3>
           </div>
           <div class="cta-arrow">
-            <svg class="arrow-svg-white" viewBox="0 0 16 16"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg>
+            <svg class="arrow-svg-white" viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="13" x2="13" y2="3"/><polyline points="6,3 13,3 13,10"/></svg>
           </div>
         </a>
-      </div>
+      </section>
 
-      <!-- 03 RECURSOS -->
-      <div class="section">
-        <div class="section-header">
-          <span class="section-label">Recursos útiles</span>
-          <span class="section-num">03</span>
-        </div>
-
-        <div class="resources-grid">
-          <a href="https://www.universidades.gob.es" target="_blank" class="res-card">
-            <p class="res-num">01</p>
-            <p class="res-title">Acceso a la universidad</p>
-            <p class="res-sub">universidades.gob.es</p>
-          </a>
-          <a href="https://www.becasmec.gob.es" target="_blank" class="res-card">
-            <p class="res-num">02</p>
-            <p class="res-title">Becas MEC</p>
-            <p class="res-sub">becasmec.gob.es</p>
-          </a>
-          <a href="https://www.notasdecorte.es" target="_blank" class="res-card">
-            <p class="res-num">03</p>
-            <p class="res-title">Notas de corte</p>
-            <p class="res-sub">Simulador PAU</p>
-          </a>
-          <a href="https://www.universidades.gob.es/traslado" target="_blank" class="res-card">
-            <p class="res-num">04</p>
-            <p class="res-title">Cambio de carrera</p>
-            <p class="res-sub">Traslados y plazos</p>
-          </a>
-        </div>
-      </div>
-
-      <!-- FOOTER -->
-      <div class="footer">
+      <footer class="footer">
         <span class="footer-name">Virgen de la Encina</span>
         <span class="footer-year">2026</span>
-      </div>
+      </footer>
 
     </main>
   </div>
